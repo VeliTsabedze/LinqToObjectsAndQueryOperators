@@ -9,6 +9,7 @@ namespace LinqToObjectsAndQueryOperators
             UniversityManager umn = new UniversityManager();
             
             umn.MalesStudents();
+            umn.FemalesStudents();
 
             Console.ReadKey();
 
@@ -48,6 +49,17 @@ namespace LinqToObjectsAndQueryOperators
             foreach (Student student in maleStudents)
             {
                student.Print(); 
+            }
+        }
+
+        public void FemalesStudents()
+        {
+            IEnumerable<Student> femaleStudents = from student in students where student.Gender == "female" select student;
+            Console.WriteLine("female students : ");
+
+            foreach (Student student in femaleStudents)
+            {
+                student.Print();
             }
         }
     }
